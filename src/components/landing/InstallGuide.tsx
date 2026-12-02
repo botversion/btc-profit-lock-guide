@@ -29,7 +29,7 @@ function CopyAddress() {
         }}
         className="flex cursor-pointer items-center gap-1.5 border-l border-signal/40 px-3 text-xs text-muted-foreground transition-colors hover:text-foreground"
       >
-        {t(copied ? <Check className="h-3.5 w-3.5 text-signal" /> : <Copy className="h-3.5 w-3.5" />)}
+        {copied ? <Check className="h-3.5 w-3.5 text-signal" /> : <Copy className="h-3.5 w-3.5" />}
         {t(copied ? "Copied" : "Copy")}
       </button>
     </div>

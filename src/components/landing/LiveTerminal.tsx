@@ -106,10 +106,10 @@ export function LiveTerminal() {
           ["Equity", `$${fmtPrice(balance + open)}`, "text-foreground"],
           ["Open P/L", money(open), "text-signal"],
           ["Day P/L", `${money(today)} (+${((today / 10000) * 100).toFixed(2)}%)`, "text-signal"],
-        ].map(([k, v, t]) => (
+        ].map(([k, v, tone]) => (
           <div key={t(k ?? "")} className="bg-card px-3 py-2">
             <dt className="text-[10px] uppercase tracking-wider text-muted-foreground">{t(k ?? "")}</dt>
-            <dd className={cn("mt-0.5 text-sm font-medium", t)}>{t(v ?? "")}</dd>
+            <dd className={cn("mt-0.5 text-sm font-medium", tone)}>{t(v ?? "")}</dd>
           </div>
         ))}
       </dl>
