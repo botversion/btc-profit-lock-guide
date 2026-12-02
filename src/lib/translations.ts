@@ -1,6 +1,20 @@
 import type { Locale } from "./locales";
 
 const translations: Record<string, readonly [string, string]> = {
+  "Pricing": ["Tarifs", "Preise"],
+  "BTCBot packages": ["Formules BTCBot", "BTCBot-Pakete"],
+  "Monthly": ["Mensuel", "Monatlich"],
+  "6 Months": ["6 mois", "6 Monate"],
+  "Yearly": ["Annuel", "Jährlich"],
+  "1 month": ["1 mois", "1 Monat"],
+  "6 months": ["6 mois", "6 Monate"],
+  "12 months": ["12 mois", "12 Monate"],
+  "Package total · USD": ["Prix total de la formule · USD", "Paketgesamtpreis · USD"],
+  "Best value": ["Meilleur rapport qualité-prix", "Bestes Preis-Leistungs-Verhältnis"],
+  "Contact to purchase": ["Contacter pour acheter", "Zum Kauf kontaktieren"],
+  "All plans": ["Toutes les formules", "Alle Pakete"],
+  "Monthly, six-month and yearly bot packages.": ["Formules du bot mensuelle, semestrielle et annuelle.", "Monats-, Halbjahres- und Jahrespakete für den Bot."],
+  "Test on a demo account first": ["Testez d'abord sur un compte démo", "Zuerst auf einem Demokonto testen"],
   "Features": [
     "Fonctionnalités",
     "Funktionen"

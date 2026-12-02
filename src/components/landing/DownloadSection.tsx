@@ -31,7 +31,7 @@ export function DownloadSection() {
             <a href={DOWNLOAD_PATH} download>
               <Download />{t("Download .mq5")}</a>
           </Button>
-          <p className="mt-4 text-center text-xs text-muted-foreground">{t("Free download · test on a demo account first")}</p>
+          <p className="mt-4 text-center text-xs text-muted-foreground">{t("Test on a demo account first")}</p>
         </div>
       </div>
       <div>

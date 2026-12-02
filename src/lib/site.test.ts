@@ -1,5 +1,17 @@
 import { describe, expect, it } from "vitest";
-import { buildRankUrl, sortTraders, type Trader } from "./site";
+import { buildRankUrl, PRICING_PLANS, sortTraders, type Trader } from "./site";
+
+describe("Package prices", () => {
+  it("charges $59 total for one month", () => {
+    expect(PRICING_PLANS.find((plan) => plan.id === "monthly")).toMatchObject({ price: 59, months: 1 });
+  });
+  it("charges $79 total for six months", () => {
+    expect(PRICING_PLANS.find((plan) => plan.id === "six-months")).toMatchObject({ price: 79, months: 6 });
+  });
+  it("charges $119 total for one year", () => {
+    expect(PRICING_PLANS.find((plan) => plan.id === "yearly")).toMatchObject({ price: 119, months: 12 });
+  });
+});
 
 describe("username lookup", () => {
   it("opens rankBase followed by the username", () => {

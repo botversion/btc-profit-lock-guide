@@ -3,6 +3,7 @@ import { localizedPath, type Locale, type PublicPath, LOCALES } from "./locales"
 
 const metadata: Record<Locale, Record<PublicPath, readonly [string, string]>> = {
   en: {
+    "/pricing": ["Bot Pricing & Packages", "BTCBot Weekly Challenge packages: $59 for one month, $79 for six months, and $119 for one year. Prices in USD."],
     "/": ["BTCUSD Trading Bot for MetaTrader 5", "BTCUSD Expert Advisor with 3–8 signal scores, profit locking, loss limits and a weekly leaderboard."],
     "/features": ["Features", "Stops on every trade, signal scores from 3 to 8, profit locking, loss limits and a trade log."],
     "/download": ["Download the BTCUSD Bot for MT5", "Download the BTCBot .mq5 file and check the MetaTrader 5 requirements."],
@@ -12,6 +13,7 @@ const metadata: Record<Locale, Record<PublicPath, readonly [string, string]>> = 
     "/documentation": ["Bot Documentation", "Read the BTCBot documentation directly on the site or open the original manual."],
   },
   fr: {
+    "/pricing": ["Tarifs et formules du bot", "Formules BTCBot Weekly Challenge : 59 $ pour un mois, 79 $ pour six mois et 119 $ pour un an. Prix en USD."],
     "/": ["Bot de trading BTCUSD pour MetaTrader 5", "Expert Advisor BTCUSD avec scores de 3 à 8, protection des gains, limites de perte et classement hebdomadaire."],
     "/features": ["Fonctionnalités", "Un stop sur chaque transaction, scores de 3 à 8, protection des gains, limites de perte et journal."],
     "/download": ["Télécharger le bot BTCUSD pour MT5", "Téléchargez le fichier BTCBot .mq5 et consultez les prérequis MetaTrader 5."],
@@ -21,6 +23,7 @@ const metadata: Record<Locale, Record<PublicPath, readonly [string, string]>> = 
     "/documentation": ["Documentation du bot", "Consultez la documentation BTCBot sur le site ou ouvrez le manuel original."],
   },
   de: {
+    "/pricing": ["Bot-Preise und Pakete", "BTCBot Weekly Challenge: 59 $ für einen Monat, 79 $ für sechs Monate und 119 $ für ein Jahr. Preise in USD."],
     "/": ["BTCUSD Trading-Bot für MetaTrader 5", "BTCUSD Expert Advisor mit Signalbewertungen von 3 bis 8, Gewinnsicherung, Verlustgrenzen und Wochenrangliste."],
     "/features": ["Funktionen", "Stops bei jedem Trade, Signalbewertungen von 3 bis 8, Gewinnsicherung, Verlustgrenzen und Handelsprotokoll."],
     "/download": ["BTCUSD-Bot für MT5 herunterladen", "BTCBot .mq5 herunterladen und die MetaTrader-5-Voraussetzungen prüfen."],

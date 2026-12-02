@@ -1,6 +1,7 @@
 import { pageHead } from "@/lib/page-head";
 import { createFileRoute } from "@tanstack/react-router";
 import { Hero } from "@/components/landing/Hero";
+import { PricingBand } from "@/components/landing/Pricing";
 import { Explore, TradeFlow } from "@/components/landing/HomeSections";
 
 export const Route = createFileRoute("/")({
@@ -13,6 +14,7 @@ function Index() {
     <>
       <Hero />
       <TradeFlow />
+      <PricingBand />
       <Explore />
     </>
   );

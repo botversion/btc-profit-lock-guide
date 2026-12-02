@@ -1,5 +1,7 @@
 # Roadmap
 
+- [x] Add three package prices with localized pricing pages and homepage display
+
 - [x] Make public download buttons deliver the current admin-uploaded file in one click
 
 - [x] Redesign: new fonts, cleaner look, each section on its own page

@@ -17,6 +17,13 @@ export const SIGNAL_MAX = 8;
 /** Lowest signal score the bot opens a trade on. */
 export const SIGNAL_TRADE_MIN = 4;
 
+/** USD totals for each package, not monthly rates for longer packages. */
+export const PRICING_PLANS = [
+  { id: "monthly", name: "Monthly", price: 59, months: 1, period: "1 month" },
+  { id: "six-months", name: "6 Months", price: 79, months: 6, period: "6 months" },
+  { id: "yearly", name: "Yearly", price: 119, months: 12, period: "12 months" },
+] as const;
+
 export const PAGES = [
   { to: "/features", label: "Features", index: "01", blurb: "Stops, scoring, profit locking, loss limits, dashboard and trade log." },
   { to: "/download", label: "Download", index: "02", blurb: "Get the .mq5 file and check what you need to run it." },
@@ -24,6 +31,7 @@ export const PAGES = [
   { to: "/ranking", label: "Ranking", index: "04", blurb: "Press Rank, climb the weekly leaderboard, look up any trader." },
   { to: "/faq", label: "FAQ", index: "05", blurb: "Common questions and the risk notice." },
   { to: "/documentation", label: "Documentation", index: "06", blurb: "Read the bot documentation." },
+  { to: "/pricing", label: "Pricing", index: "07", blurb: "Monthly, six-month and yearly bot packages." },
 ] as const;
 
 export type PagePath = (typeof PAGES)[number]["to"];
