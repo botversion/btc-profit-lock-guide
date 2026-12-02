@@ -1,33 +1,45 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { botDownloadResponse } from "@/lib/bot-download";
 import { isBotUserAgent, readVisitorId, referrerHost, shortUserAgent, visitorCookie } from "@/lib/tracking";
 
 const FALLBACK_PATH = "/downloads/BTCBot.mq5";
 const FALLBACK_NAME = "BTCBot.mq5";
 
-// Public: logs the download, then sends the visitor to the current bot file.
+// Public: only the admin-selected current bot is downloadable, never arbitrary storage paths.
 export const Route = createFileRoute("/api/public/download")({
   server: {
     handlers: {
       GET: async ({ request }) => {
         const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-        let location = FALLBACK_PATH;
         let fileName = FALLBACK_NAME;
         let fileId: string | null = null;
+        let response: Response;
 
-        const { data: file } = await supabaseAdmin
+        const { data: file, error: fileError } = await supabaseAdmin
           .from("bot_files")
           .select("id, file_name, storage_path")
           .eq("is_current", true)
           .maybeSingle();
+        if (fileError) {
+          console.error("current bot lookup failed", fileError.message);
+          return new Response("The bot download is temporarily unavailable. Please try again.", { status: 503, headers: { "Cache-Control": "no-store" } });
+        }
         if (file) {
-          const { data: signed } = await supabaseAdmin.storage
+          const { data: contents, error: storageError } = await supabaseAdmin.storage
             .from("bot-files")
-            .createSignedUrl(file.storage_path, 300, { download: file.file_name });
-          if (signed?.signedUrl) {
-            location = signed.signedUrl;
-            fileName = file.file_name;
-            fileId = file.id;
+            .download(file.storage_path);
+          if (storageError || !contents) {
+            console.error("current bot download failed", storageError?.message);
+            return new Response("The bot download is temporarily unavailable. Please try again.", { status: 503, headers: { "Cache-Control": "no-store" } });
           }
+          fileName = file.file_name;
+          fileId = file.id;
+          response = botDownloadResponse(contents, fileName);
+        } else {
+          // Keep the original fallback only when no bot has been published yet.
+          const fallback = await fetch(new URL(FALLBACK_PATH, request.url));
+          if (!fallback.ok) return new Response("No bot file is available yet.", { status: 404 });
+          response = botDownloadResponse(await fallback.blob(), fileName);
         }
 
         const existing = readVisitorId(request.headers.get("cookie"));
@@ -44,9 +56,8 @@ export const Route = createFileRoute("/api/public/download")({
         });
         if (error) console.error("download insert failed", error.message);
 
-        const headers = new Headers({ Location: location, "Cache-Control": "no-store" });
-        if (!existing) headers.set("Set-Cookie", visitorCookie(visitorId));
-        return new Response(null, { status: 302, headers });
+        if (!existing) response.headers.set("Set-Cookie", visitorCookie(visitorId));
+        return response;
       },
     },
   },

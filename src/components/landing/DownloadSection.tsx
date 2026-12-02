@@ -28,7 +28,7 @@ export function DownloadSection() {
         </div>
         <div className="p-6">
           <Button asChild variant="hero" size="xl" className="w-full">
-            <a href={DOWNLOAD_PATH} download={DOWNLOAD_FILENAME}>
+            <a href={DOWNLOAD_PATH} download>
               <Download />{t("Download .mq5")}</a>
           </Button>
           <p className="mt-4 text-center text-xs text-muted-foreground">{t("Free download · test on a demo account first")}</p>

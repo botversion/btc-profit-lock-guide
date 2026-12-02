@@ -1,5 +1,7 @@
 # Roadmap
 
+- [x] Make public download buttons deliver the current admin-uploaded file in one click
+
 - [x] Redesign: new fonts, cleaner look, each section on its own page
 - [x] Live-looking dashboard panel with real-time changing data
 - [x] Signal score scale 3–8

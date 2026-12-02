@@ -3,7 +3,7 @@ import { useTranslation, LocaleLink as Link } from "./LocaleLink";
 import { Download, Menu } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetClose, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
-import { BOT_SHORT_NAME, DOWNLOAD_FILENAME, DOWNLOAD_PATH, PAGES } from "@/lib/site";
+import { BOT_SHORT_NAME, DOWNLOAD_PATH, PAGES } from "@/lib/site";
 
 export function Logo() {
   const { t } = useTranslation();
@@ -39,7 +39,7 @@ export function Header() {
         <div className="flex items-center gap-2">
           <LanguageSwitcher />
           <Button asChild variant="hero" size="sm" className="hidden 2xl:inline-flex">
-            <a href={DOWNLOAD_PATH} download={DOWNLOAD_FILENAME}>
+            <a href={DOWNLOAD_PATH} download>
               <Download />{t("Download")}</a>
           </Button>
           <Sheet>
@@ -64,7 +64,7 @@ export function Header() {
                 ))}
               </nav>
               <Button asChild variant="hero" size="lg" className="mt-8 w-full">
-                <a href={DOWNLOAD_PATH} download={DOWNLOAD_FILENAME}>
+                <a href={DOWNLOAD_PATH} download>
                   <Download />{t("Download .mq5")}</a>
               </Button>
             </SheetContent>

@@ -1,7 +1,7 @@
 import { useTranslation, LocaleLink as Link } from "./LocaleLink";
 import { ArrowRight, Download } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { DOWNLOAD_FILENAME, DOWNLOAD_PATH, SIGNAL_MAX, SIGNAL_MIN } from "@/lib/site";
+import { DOWNLOAD_PATH, SIGNAL_MAX, SIGNAL_MIN } from "@/lib/site";
 import { LiveTerminal } from "./LiveTerminal";
 
 const FACTS = [
@@ -26,7 +26,7 @@ export function Hero() {
           <p className="mt-6 max-w-md text-lg leading-relaxed text-muted-foreground">{t("The bot rates every setup from")}{SIGNAL_MIN}{t(" to ")}{SIGNAL_MAX}{t(", trades only the strong ones, locks in profit and stops when your loss limit is hit. Then it ranks you on the weekly leaderboard.")}</p>
           <div className="mt-9 flex flex-wrap gap-3">
             <Button asChild variant="hero" size="xl">
-              <a href={DOWNLOAD_PATH} download={DOWNLOAD_FILENAME}>
+              <a href={DOWNLOAD_PATH} download>
                 <Download />{t("Download")}</a>
             </Button>
             <Button asChild variant="terminal" size="xl">
