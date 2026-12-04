@@ -9,5 +9,6 @@
 - [x] Signal score scale 3–8
 - [x] Lowest tradable score = 4
 - [x] Admin dashboard: sign-in, upload the bot file, view users and download visitors
-- [ ] Add the shared bot documentation preview
-- [ ] French and German pages with /fr and /de links
+- [x] Add the shared bot documentation preview
+- [x] French and German pages with /fr and /de links
+- [ ] Build localized plan-comparison and demo checkout flow; connect payments and download entitlements later

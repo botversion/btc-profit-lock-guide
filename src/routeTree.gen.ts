@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AuthRouteImport } from './routes/auth'
+import { Route as CheckoutRouteImport } from './routes/checkout'
 import { Route as DocumentationRouteImport } from './routes/documentation'
 import { Route as DownloadRouteImport } from './routes/download'
 import { Route as FaqRouteImport } from './routes/faq'
@@ -21,6 +22,7 @@ import { Route as PricingRouteImport } from './routes/pricing'
 import { Route as RankingRouteImport } from './routes/ranking'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
 import { Route as DeIndexRouteImport } from './routes/de.index'
+import { Route as DeCheckoutRouteImport } from './routes/de.checkout'
 import { Route as DeDocumentationRouteImport } from './routes/de.documentation'
 import { Route as DeDownloadRouteImport } from './routes/de.download'
 import { Route as DeFaqRouteImport } from './routes/de.faq'
@@ -29,6 +31,7 @@ import { Route as DeInstallRouteImport } from './routes/de.install'
 import { Route as DePricingRouteImport } from './routes/de.pricing'
 import { Route as DeRankingRouteImport } from './routes/de.ranking'
 import { Route as FrIndexRouteImport } from './routes/fr.index'
+import { Route as FrCheckoutRouteImport } from './routes/fr.checkout'
 import { Route as FrDocumentationRouteImport } from './routes/fr.documentation'
 import { Route as FrDownloadRouteImport } from './routes/fr.download'
 import { Route as FrFaqRouteImport } from './routes/fr.faq'
@@ -51,6 +54,11 @@ const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
 const AuthRoute = AuthRouteImport.update({
   id: '/auth',
   path: '/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CheckoutRoute = CheckoutRouteImport.update({
+  id: '/checkout',
+  path: '/checkout',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DocumentationRoute = DocumentationRouteImport.update({
@@ -98,6 +106,11 @@ const DeIndexRoute = DeIndexRouteImport.update({
   path: '/de/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DeCheckoutRoute = DeCheckoutRouteImport.update({
+  id: '/de/checkout',
+  path: '/de/checkout',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const DeDocumentationRoute = DeDocumentationRouteImport.update({
   id: '/de/documentation',
   path: '/de/documentation',
@@ -136,6 +149,11 @@ const DeRankingRoute = DeRankingRouteImport.update({
 const FrIndexRoute = FrIndexRouteImport.update({
   id: '/fr/',
   path: '/fr/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FrCheckoutRoute = FrCheckoutRouteImport.update({
+  id: '/fr/checkout',
+  path: '/fr/checkout',
   getParentRoute: () => rootRouteImport,
 } as any)
 const FrDocumentationRoute = FrDocumentationRouteImport.update({
@@ -187,6 +205,7 @@ const ApiPublicVisitRoute = ApiPublicVisitRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
+  '/checkout': typeof CheckoutRoute
   '/documentation': typeof DocumentationRoute
   '/download': typeof DownloadRoute
   '/faq': typeof FaqRoute
@@ -195,6 +214,7 @@ export interface FileRoutesByFullPath {
   '/pricing': typeof PricingRoute
   '/ranking': typeof RankingRoute
   '/admin': typeof AuthenticatedAdminRoute
+  '/de/checkout': typeof DeCheckoutRoute
   '/de/documentation': typeof DeDocumentationRoute
   '/de/download': typeof DeDownloadRoute
   '/de/faq': typeof DeFaqRoute
@@ -202,6 +222,7 @@ export interface FileRoutesByFullPath {
   '/de/install': typeof DeInstallRoute
   '/de/pricing': typeof DePricingRoute
   '/de/ranking': typeof DeRankingRoute
+  '/fr/checkout': typeof FrCheckoutRoute
   '/fr/documentation': typeof FrDocumentationRoute
   '/fr/download': typeof FrDownloadRoute
   '/fr/faq': typeof FrFaqRoute
@@ -217,6 +238,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
+  '/checkout': typeof CheckoutRoute
   '/documentation': typeof DocumentationRoute
   '/download': typeof DownloadRoute
   '/faq': typeof FaqRoute
@@ -225,6 +247,7 @@ export interface FileRoutesByTo {
   '/pricing': typeof PricingRoute
   '/ranking': typeof RankingRoute
   '/admin': typeof AuthenticatedAdminRoute
+  '/de/checkout': typeof DeCheckoutRoute
   '/de/documentation': typeof DeDocumentationRoute
   '/de/download': typeof DeDownloadRoute
   '/de/faq': typeof DeFaqRoute
@@ -232,6 +255,7 @@ export interface FileRoutesByTo {
   '/de/install': typeof DeInstallRoute
   '/de/pricing': typeof DePricingRoute
   '/de/ranking': typeof DeRankingRoute
+  '/fr/checkout': typeof FrCheckoutRoute
   '/fr/documentation': typeof FrDocumentationRoute
   '/fr/download': typeof FrDownloadRoute
   '/fr/faq': typeof FrFaqRoute
@@ -249,6 +273,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/auth': typeof AuthRoute
+  '/checkout': typeof CheckoutRoute
   '/documentation': typeof DocumentationRoute
   '/download': typeof DownloadRoute
   '/faq': typeof FaqRoute
@@ -257,6 +282,7 @@ export interface FileRoutesById {
   '/pricing': typeof PricingRoute
   '/ranking': typeof RankingRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRoute
+  '/de/checkout': typeof DeCheckoutRoute
   '/de/documentation': typeof DeDocumentationRoute
   '/de/download': typeof DeDownloadRoute
   '/de/faq': typeof DeFaqRoute
@@ -264,6 +290,7 @@ export interface FileRoutesById {
   '/de/install': typeof DeInstallRoute
   '/de/pricing': typeof DePricingRoute
   '/de/ranking': typeof DeRankingRoute
+  '/fr/checkout': typeof FrCheckoutRoute
   '/fr/documentation': typeof FrDocumentationRoute
   '/fr/download': typeof FrDownloadRoute
   '/fr/faq': typeof FrFaqRoute
@@ -281,6 +308,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/auth'
+    | '/checkout'
     | '/documentation'
     | '/download'
     | '/faq'
@@ -289,6 +317,7 @@ export interface FileRouteTypes {
     | '/pricing'
     | '/ranking'
     | '/admin'
+    | '/de/checkout'
     | '/de/documentation'
     | '/de/download'
     | '/de/faq'
@@ -296,6 +325,7 @@ export interface FileRouteTypes {
     | '/de/install'
     | '/de/pricing'
     | '/de/ranking'
+    | '/fr/checkout'
     | '/fr/documentation'
     | '/fr/download'
     | '/fr/faq'
@@ -311,6 +341,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/auth'
+    | '/checkout'
     | '/documentation'
     | '/download'
     | '/faq'
@@ -319,6 +350,7 @@ export interface FileRouteTypes {
     | '/pricing'
     | '/ranking'
     | '/admin'
+    | '/de/checkout'
     | '/de/documentation'
     | '/de/download'
     | '/de/faq'
@@ -326,6 +358,7 @@ export interface FileRouteTypes {
     | '/de/install'
     | '/de/pricing'
     | '/de/ranking'
+    | '/fr/checkout'
     | '/fr/documentation'
     | '/fr/download'
     | '/fr/faq'
@@ -342,6 +375,7 @@ export interface FileRouteTypes {
     | '/'
     | '/_authenticated'
     | '/auth'
+    | '/checkout'
     | '/documentation'
     | '/download'
     | '/faq'
@@ -350,6 +384,7 @@ export interface FileRouteTypes {
     | '/pricing'
     | '/ranking'
     | '/_authenticated/admin'
+    | '/de/checkout'
     | '/de/documentation'
     | '/de/download'
     | '/de/faq'
@@ -357,6 +392,7 @@ export interface FileRouteTypes {
     | '/de/install'
     | '/de/pricing'
     | '/de/ranking'
+    | '/fr/checkout'
     | '/fr/documentation'
     | '/fr/download'
     | '/fr/faq'
@@ -374,6 +410,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   AuthRoute: typeof AuthRoute
+  CheckoutRoute: typeof CheckoutRoute
   DocumentationRoute: typeof DocumentationRoute
   DownloadRoute: typeof DownloadRoute
   FaqRoute: typeof FaqRoute
@@ -381,6 +418,7 @@ export interface RootRouteChildren {
   InstallRoute: typeof InstallRoute
   PricingRoute: typeof PricingRoute
   RankingRoute: typeof RankingRoute
+  DeCheckoutRoute: typeof DeCheckoutRoute
   DeDocumentationRoute: typeof DeDocumentationRoute
   DeDownloadRoute: typeof DeDownloadRoute
   DeFaqRoute: typeof DeFaqRoute
@@ -388,6 +426,7 @@ export interface RootRouteChildren {
   DeInstallRoute: typeof DeInstallRoute
   DePricingRoute: typeof DePricingRoute
   DeRankingRoute: typeof DeRankingRoute
+  FrCheckoutRoute: typeof FrCheckoutRoute
   FrDocumentationRoute: typeof FrDocumentationRoute
   FrDownloadRoute: typeof FrDownloadRoute
   FrFaqRoute: typeof FrFaqRoute
@@ -422,6 +461,13 @@ declare module '@tanstack/react-router' {
       path: '/auth'
       fullPath: '/auth'
       preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/checkout': {
+      id: '/checkout'
+      path: '/checkout'
+      fullPath: '/checkout'
+      preLoaderRoute: typeof CheckoutRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/documentation': {
@@ -487,6 +533,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DeIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/de/checkout': {
+      id: '/de/checkout'
+      path: '/de/checkout'
+      fullPath: '/de/checkout'
+      preLoaderRoute: typeof DeCheckoutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/de/documentation': {
       id: '/de/documentation'
       path: '/de/documentation'
@@ -541,6 +594,13 @@ declare module '@tanstack/react-router' {
       path: '/fr'
       fullPath: '/fr/'
       preLoaderRoute: typeof FrIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/fr/checkout': {
+      id: '/fr/checkout'
+      path: '/fr/checkout'
+      fullPath: '/fr/checkout'
+      preLoaderRoute: typeof FrCheckoutRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/fr/documentation': {
@@ -624,6 +684,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   AuthRoute: AuthRoute,
+  CheckoutRoute: CheckoutRoute,
   DocumentationRoute: DocumentationRoute,
   DownloadRoute: DownloadRoute,
   FaqRoute: FaqRoute,
@@ -631,6 +692,7 @@ const rootRouteChildren: RootRouteChildren = {
   InstallRoute: InstallRoute,
   PricingRoute: PricingRoute,
   RankingRoute: RankingRoute,
+  DeCheckoutRoute: DeCheckoutRoute,
   DeDocumentationRoute: DeDocumentationRoute,
   DeDownloadRoute: DeDownloadRoute,
   DeFaqRoute: DeFaqRoute,
@@ -638,6 +700,7 @@ const rootRouteChildren: RootRouteChildren = {
   DeInstallRoute: DeInstallRoute,
   DePricingRoute: DePricingRoute,
   DeRankingRoute: DeRankingRoute,
+  FrCheckoutRoute: FrCheckoutRoute,
   FrDocumentationRoute: FrDocumentationRoute,
   FrDownloadRoute: FrDownloadRoute,
   FrFaqRoute: FrFaqRoute,

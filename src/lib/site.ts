@@ -24,6 +24,26 @@ export const PRICING_PLANS = [
   { id: "yearly", name: "Yearly", price: 119, months: 12, period: "12 months" },
 ] as const;
 
+export type PricingPlan = (typeof PRICING_PLANS)[number];
+export type PlanId = PricingPlan["id"];
+
+export function isPlanId(value: unknown): value is PlanId {
+  return typeof value === "string" && PRICING_PLANS.some((plan) => plan.id === value);
+}
+
+export function getPricingPlan(id: PlanId): PricingPlan {
+  return PRICING_PLANS.find((plan) => plan.id === id) ?? PRICING_PLANS[0];
+}
+
+export function equivalentMonthlyPrice(plan: PricingPlan): number {
+  return plan.price / plan.months;
+}
+
+export function packageSavings(plan: PricingPlan): number {
+  const monthly = PRICING_PLANS.find((candidate) => candidate.id === "monthly");
+  return monthly ? monthly.price * plan.months - plan.price : 0;
+}
+
 export const PAGES = [
   { to: "/features", label: "Features", index: "01", blurb: "Stops, scoring, profit locking, loss limits, dashboard and trade log." },
   { to: "/download", label: "Download", index: "02", blurb: "Get the .mq5 file and check what you need to run it." },
