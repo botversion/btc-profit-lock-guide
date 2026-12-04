@@ -6,7 +6,7 @@ import { pageHead } from "@/lib/page-head";
 
 export const Route = createFileRoute("/checkout")({
   validateSearch: (search: Record<string, unknown>): { plan?: import("@/lib/site").PlanId } =>
-    isPlanId(search.plan) ? { plan: search.plan } : {},
+    isPlanId(search["plan"]) ? { plan: search["plan"] } : {},
   head: () => pageHead("en", "/checkout"),
   component: CheckoutPage,
 });

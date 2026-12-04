@@ -26,6 +26,7 @@ const metadata: Record<Locale, Record<PublicPath, readonly [string, string]>> = 
   },
   de: {
     "/pricing": ["Bot-Preise und Pakete", "BTCBot Weekly Challenge: 59 $ für einen Monat, 79 $ für sechs Monate und 119 $ für ein Jahr. Preise in USD."],
+    "/checkout": ["Kassen-Vorschau", "Wählen Sie ein BTCBot-Paket, geben Sie Ihre Daten ein und prüfen Sie regional sortierte Zahlungsoptionen. Demo ohne Zahlung."],
     "/": ["BTCUSD Trading-Bot für MetaTrader 5", "BTCUSD Expert Advisor mit Signalbewertungen von 3 bis 8, Gewinnsicherung, Verlustgrenzen und Wochenrangliste."],
     "/features": ["Funktionen", "Stops bei jedem Trade, Signalbewertungen von 3 bis 8, Gewinnsicherung, Verlustgrenzen und Handelsprotokoll."],
     "/download": ["BTCUSD-Bot für MT5 herunterladen", "BTCBot .mq5 herunterladen und die MetaTrader-5-Voraussetzungen prüfen."],
