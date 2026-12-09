@@ -15,7 +15,6 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import {
   BOT_NAME,
-  equivalentMonthlyPrice,
   getPricingPlan,
   PRICING_PLANS,
   type PlanId,
@@ -107,7 +106,7 @@ export function Checkout({ initialPlan }: { initialPlan: PlanId }) {
               <p className="section-eyebrow">{t("Step 1")}</p>
               <h2 className="mt-3 text-2xl font-bold">{t("Choose your access package")}</h2>
               <p className="mt-2 text-sm text-muted-foreground">{t("Every package includes the same bot and features.")}</p>
-              <div className="mt-7 grid gap-3 sm:grid-cols-3">
+              <div className="mt-7 grid gap-3 sm:grid-cols-2">
                 {PRICING_PLANS.map((option) => (
                   <button
                     key={option.id}
@@ -251,7 +250,7 @@ export function Checkout({ initialPlan }: { initialPlan: PlanId }) {
           <h2 className="mt-4 text-lg font-bold">{BOT_NAME}</h2>
           <p className="mt-1 text-sm text-primary">{t(plan.name)} · {t(plan.period)}</p>
           <dl className="mt-6 grid gap-3 border-t border-border pt-5 text-sm">
-            <div className="flex items-center justify-between gap-4"><dt className="text-muted-foreground">{t("Equivalent monthly")}</dt><dd>${equivalentMonthlyPrice(plan).toFixed(2)}</dd></div>
+            <div className="flex items-center justify-between gap-4"><dt className="text-muted-foreground">{t("Delivery")}</dt><dd>{t("Activation key")}</dd></div>
             <div className="flex items-center justify-between gap-4"><dt className="text-muted-foreground">{t("Billing country")}</dt><dd>{country ? t(country.name) : ""}</dd></div>
             <div className="flex items-center justify-between gap-4"><dt className="text-muted-foreground">{t("Payment")}</dt><dd>{selectedMethod ? t(selectedMethod.name) : ""}</dd></div>
           </dl>

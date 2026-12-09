@@ -1,7 +1,7 @@
-import { useTranslation } from "./LocaleLink";
-import { Download, FileCode2 } from "lucide-react";
+import { LocaleLink as Link, useTranslation } from "./LocaleLink";
+import { ArrowRight, FileCode2, KeyRound } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { DOWNLOAD_FILENAME, DOWNLOAD_PATH } from "@/lib/site";
+import { DOWNLOAD_FILENAME } from "@/lib/site";
 
 const REQUIREMENTS = [
   ["Platform", "MetaTrader 5 (desktop, Windows or macOS)"],
@@ -27,11 +27,13 @@ export function DownloadSection() {
           </div>
         </div>
         <div className="p-6">
-          <Button asChild variant="hero" size="xl" className="w-full">
-            <a href={DOWNLOAD_PATH} download>
-              <Download />{t("Download .mq5")}</a>
+          <p className="flex items-start gap-3 text-sm leading-relaxed">
+            <KeyRound className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
+            {t("An activation key is issued after your payment is confirmed.")}
+          </p>
+          <Button asChild variant="hero" size="xl" className="mt-6 w-full">
+            <Link to="/pricing">{t("View pricing")}<ArrowRight /></Link>
           </Button>
-          <p className="mt-4 text-center text-xs text-muted-foreground">{t("Test on a demo account first")}</p>
         </div>
       </div>
       <div>

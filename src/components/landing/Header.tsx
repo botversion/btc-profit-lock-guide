@@ -1,9 +1,9 @@
 import { LanguageSwitcher } from "./LanguageSwitcher";
 import { useTranslation, LocaleLink as Link } from "./LocaleLink";
-import { Download, Menu } from "lucide-react";
+import { Menu } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetClose, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
-import { BOT_SHORT_NAME, DOWNLOAD_PATH, PAGES } from "@/lib/site";
+import { BOT_SHORT_NAME, PAGES } from "@/lib/site";
 
 export function Logo() {
   const { t } = useTranslation();
@@ -38,10 +38,6 @@ export function Header() {
         </nav>
         <div className="flex items-center gap-2">
           <LanguageSwitcher />
-          <Button asChild variant="hero" size="sm" className="hidden 2xl:inline-flex">
-            <a href={DOWNLOAD_PATH} download>
-              <Download />{t("Download")}</a>
-          </Button>
           <Sheet>
             <SheetTrigger asChild>
               <Button variant="ghost" size="icon" className="xl:hidden" aria-label={t("Open menu")}>
@@ -63,10 +59,6 @@ export function Header() {
                   </SheetClose>
                 ))}
               </nav>
-              <Button asChild variant="hero" size="lg" className="mt-8 w-full">
-                <a href={DOWNLOAD_PATH} download>
-                  <Download />{t("Download .mq5")}</a>
-              </Button>
             </SheetContent>
           </Sheet>
         </div>

@@ -30,7 +30,7 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## Project rules
-- Package totals and durations live in `src/lib/site.ts`; homepage and localized pricing routes share one pricing component so prices cannot drift between pages. Until a payment gateway is connected, the localized checkout is explicitly a demo and ends in a support-email order request without taking payment or granting download entitlement.
+- Package totals and durations live in `src/lib/site.ts`; public pages link to pricing/checkout instead of a download button (buyers get an activation key after payment); homepage and localized pricing routes share one pricing component so prices cannot drift between pages. Until a payment gateway is connected, the localized checkout is explicitly a demo and ends in a support-email order request without taking payment or granting download entitlement.
 - Public bot downloads return the current uploaded bytes as a same-origin attachment, not a storage redirect; this avoids preview access gates and preserves the uploaded filename.
 - Each site section is its own route (`/features`, `/download`, `/install`, `/ranking`, `/faq`) rendering section components from `src/components/landing/` inside the shared header/footer in `__root.tsx`, so each page has its own URL and metadata; the nav list (`PAGES`) and bot settings (name, download path, ranking base address, support email, signal score scale) live in `src/lib/site.ts` so they change in one place.
 - The hero dashboard is a client-side simulation (`src/lib/live-feed.ts`, pure and tested) seeded from a public BTC-USD quote; it starts ticking only after mount to avoid hydration mismatches.

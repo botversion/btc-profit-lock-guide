@@ -12,9 +12,9 @@ export const Route = createFileRoute("/fr/")({
 function Index() {
   return (
     <>
+      <PricingBand />
       <Hero />
       <TradeFlow />
-      <PricingBand />
       <Explore />
     </>
   );

@@ -2,6 +2,7 @@ export const BOT_NAME = "BTCBot Weekly Challenge";
 export const BOT_SHORT_NAME = "BTCBot";
 export const SUPPORT_EMAIL = "xauscalper.version@gmail.com";
 /** Logs the download, then serves the current bot file (uploaded in the admin dashboard). */
+/** Not linked publicly: buyers receive an activation key after payment. */
 export const DOWNLOAD_PATH = "/api/public/download";
 export const DOWNLOAD_FILENAME = "BTCBot.mq5";
 export const DOCUMENTATION_URL = "https://drive.google.com/file/d/1g_fgZAz4q_AznOYU5xGmehzJQQMsy78r/view";
@@ -19,9 +20,8 @@ export const SIGNAL_TRADE_MIN = 4;
 
 /** USD totals for each package, not monthly rates for longer packages. */
 export const PRICING_PLANS = [
-  { id: "monthly", name: "Monthly", price: 59, months: 1, period: "1 month" },
-  { id: "six-months", name: "6 Months", price: 79, months: 6, period: "6 months" },
-  { id: "yearly", name: "Yearly", price: 119, months: 12, period: "12 months" },
+  { id: "yearly", name: "Yearly", price: 1000, months: 12, period: "12 months" },
+  { id: "lifetime", name: "Lifetime", price: 5000, months: 0, period: "Lifetime access" },
 ] as const;
 
 export type PricingPlan = (typeof PRICING_PLANS)[number];
@@ -35,14 +35,6 @@ export function getPricingPlan(id: PlanId): PricingPlan {
   return PRICING_PLANS.find((plan) => plan.id === id) ?? PRICING_PLANS[0];
 }
 
-export function equivalentMonthlyPrice(plan: PricingPlan): number {
-  return plan.price / plan.months;
-}
-
-export function packageSavings(plan: PricingPlan): number {
-  const monthly = PRICING_PLANS.find((candidate) => candidate.id === "monthly");
-  return monthly ? monthly.price * plan.months - plan.price : 0;
-}
 
 export const PAGES = [
   { to: "/features", label: "Features", index: "01", blurb: "Stops, scoring, profit locking, loss limits, dashboard and trade log." },

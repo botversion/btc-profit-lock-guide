@@ -23,14 +23,14 @@ describe("regional payment ranking", () => {
 describe("order request", () => {
   it("keeps the selected package total and duration", () => {
     const url = buildOrderRequestUrl({
-      plan: getPricingPlan("six-months"),
+      plan: getPricingPlan("yearly"),
       name: "Test Buyer",
       email: "buyer@example.com",
       country: "Singapore",
       method: "Mobile payments",
     });
-    expect(decodeURIComponent(url)).toContain("Package total: $79 USD");
-    expect(decodeURIComponent(url)).toContain("Duration: 6 months");
+    expect(decodeURIComponent(url)).toContain("Package total: $1000 USD");
+    expect(decodeURIComponent(url)).toContain("Duration: 12 months");
     expect(decodeURIComponent(url)).toContain("No online payment has been made.");
   });
 });
