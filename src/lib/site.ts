@@ -20,8 +20,8 @@ export const SIGNAL_TRADE_MIN = 4;
 
 /** USD totals for each package, not monthly rates for longer packages. */
 export const PRICING_PLANS = [
-  { id: "yearly", name: "Yearly", price: 1000, months: 12, period: "12 months" },
-  { id: "lifetime", name: "Lifetime", price: 5000, months: 0, period: "Lifetime access" },
+  { id: "monthly", name: "Monthly", price: 1000, months: 1, period: "1 month" },
+  { id: "yearly", name: "Yearly", price: 5000, months: 12, period: "12 months" },
 ] as const;
 
 export type PricingPlan = (typeof PRICING_PLANS)[number];

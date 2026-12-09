@@ -5,11 +5,11 @@ describe("Package prices", () => {
   it("offers exactly two packages", () => {
     expect(PRICING_PLANS).toHaveLength(2);
   });
-  it("charges $1000 for one year", () => {
-    expect(PRICING_PLANS.find((plan) => plan.id === "yearly")).toMatchObject({ price: 1000, months: 12 });
+  it("charges $1000 for one month", () => {
+    expect(PRICING_PLANS.find((plan) => plan.id === "monthly")).toMatchObject({ price: 1000, months: 1 });
   });
-  it("charges $5000 for lifetime access", () => {
-    expect(PRICING_PLANS.find((plan) => plan.id === "lifetime")).toMatchObject({ price: 5000 });
+  it("charges $5000 for one year", () => {
+    expect(PRICING_PLANS.find((plan) => plan.id === "yearly")).toMatchObject({ price: 5000, months: 12 });
   });
 });
 

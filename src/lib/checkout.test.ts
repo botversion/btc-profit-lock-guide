@@ -29,7 +29,7 @@ describe("order request", () => {
       country: "Singapore",
       method: "Mobile payments",
     });
-    expect(decodeURIComponent(url)).toContain("Package total: $1000 USD");
+    expect(decodeURIComponent(url)).toContain("Package total: $5000 USD");
     expect(decodeURIComponent(url)).toContain("Duration: 12 months");
     expect(decodeURIComponent(url)).toContain("No online payment has been made.");
   });

@@ -12,4 +12,4 @@
 - [x] Add the shared bot documentation preview
 - [x] French and German pages with /fr and /de links
 - [ ] Build localized plan-comparison and demo checkout flow; connect payments and download entitlements later
-- [x] Replace packages with $1000 yearly / $5000 lifetime, pricing first, no public download buttons
+- [x] Replace packages with $1000 monthly / $5000 yearly, pricing first, no public download buttons
