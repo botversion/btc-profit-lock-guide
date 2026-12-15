@@ -67,10 +67,10 @@ export const Route = createFileRoute("/ranking")({
             week_start: currentWeekStart(new Date()),
             username: submission.username,
             normalized_username: normalizeUsername(submission.username),
-            profit_pct: submission.profitPct,
-            win_rate: submission.winRate,
-            trades: submission.trades,
-            max_drawdown: submission.maxDrawdown,
+            profit_pct: submission["profitPct"],
+            win_rate: submission["winRate"],
+            trades: submission["trades"],
+            max_drawdown: submission["maxDrawdown"],
             submitted_at: new Date().toISOString(),
           }, { onConflict: "week_start,normalized_username" })
           .select("username")
