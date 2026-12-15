@@ -39,8 +39,11 @@ import { Route as FrFeaturesRouteImport } from './routes/fr.features'
 import { Route as FrInstallRouteImport } from './routes/fr.install'
 import { Route as FrPricingRouteImport } from './routes/fr.pricing'
 import { Route as FrRankingRouteImport } from './routes/fr.ranking'
+import { Route as RankingUsernameRouteImport } from './routes/ranking.$username'
 import { Route as ApiPublicDownloadRouteImport } from './routes/api/public/download'
 import { Route as ApiPublicVisitRouteImport } from './routes/api/public/visit'
+import { Route as DeRankingUsernameRouteImport } from './routes/de.ranking.$username'
+import { Route as FrRankingUsernameRouteImport } from './routes/fr.ranking.$username'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -191,6 +194,11 @@ const FrRankingRoute = FrRankingRouteImport.update({
   path: '/fr/ranking',
   getParentRoute: () => rootRouteImport,
 } as any)
+const RankingUsernameRoute = RankingUsernameRouteImport.update({
+  id: '/$username',
+  path: '/$username',
+  getParentRoute: () => RankingRoute,
+} as any)
 const ApiPublicDownloadRoute = ApiPublicDownloadRouteImport.update({
   id: '/api/public/download',
   path: '/api/public/download',
@@ -200,6 +208,16 @@ const ApiPublicVisitRoute = ApiPublicVisitRouteImport.update({
   id: '/api/public/visit',
   path: '/api/public/visit',
   getParentRoute: () => rootRouteImport,
+} as any)
+const DeRankingUsernameRoute = DeRankingUsernameRouteImport.update({
+  id: '/$username',
+  path: '/$username',
+  getParentRoute: () => DeRankingRoute,
+} as any)
+const FrRankingUsernameRoute = FrRankingUsernameRouteImport.update({
+  id: '/$username',
+  path: '/$username',
+  getParentRoute: () => FrRankingRoute,
 } as any)
 
 export interface FileRoutesByFullPath {
@@ -212,7 +230,7 @@ export interface FileRoutesByFullPath {
   '/features': typeof FeaturesRoute
   '/install': typeof InstallRoute
   '/pricing': typeof PricingRoute
-  '/ranking': typeof RankingRoute
+  '/ranking': typeof RankingRouteWithChildren
   '/admin': typeof AuthenticatedAdminRoute
   '/de/checkout': typeof DeCheckoutRoute
   '/de/documentation': typeof DeDocumentationRoute
@@ -221,7 +239,7 @@ export interface FileRoutesByFullPath {
   '/de/features': typeof DeFeaturesRoute
   '/de/install': typeof DeInstallRoute
   '/de/pricing': typeof DePricingRoute
-  '/de/ranking': typeof DeRankingRoute
+  '/de/ranking': typeof DeRankingRouteWithChildren
   '/fr/checkout': typeof FrCheckoutRoute
   '/fr/documentation': typeof FrDocumentationRoute
   '/fr/download': typeof FrDownloadRoute
@@ -229,11 +247,14 @@ export interface FileRoutesByFullPath {
   '/fr/features': typeof FrFeaturesRoute
   '/fr/install': typeof FrInstallRoute
   '/fr/pricing': typeof FrPricingRoute
-  '/fr/ranking': typeof FrRankingRoute
+  '/fr/ranking': typeof FrRankingRouteWithChildren
+  '/ranking/$username': typeof RankingUsernameRoute
   '/de/': typeof DeIndexRoute
   '/fr/': typeof FrIndexRoute
   '/api/public/download': typeof ApiPublicDownloadRoute
   '/api/public/visit': typeof ApiPublicVisitRoute
+  '/de/ranking/$username': typeof DeRankingUsernameRoute
+  '/fr/ranking/$username': typeof FrRankingUsernameRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -245,7 +266,7 @@ export interface FileRoutesByTo {
   '/features': typeof FeaturesRoute
   '/install': typeof InstallRoute
   '/pricing': typeof PricingRoute
-  '/ranking': typeof RankingRoute
+  '/ranking': typeof RankingRouteWithChildren
   '/admin': typeof AuthenticatedAdminRoute
   '/de/checkout': typeof DeCheckoutRoute
   '/de/documentation': typeof DeDocumentationRoute
@@ -254,7 +275,7 @@ export interface FileRoutesByTo {
   '/de/features': typeof DeFeaturesRoute
   '/de/install': typeof DeInstallRoute
   '/de/pricing': typeof DePricingRoute
-  '/de/ranking': typeof DeRankingRoute
+  '/de/ranking': typeof DeRankingRouteWithChildren
   '/fr/checkout': typeof FrCheckoutRoute
   '/fr/documentation': typeof FrDocumentationRoute
   '/fr/download': typeof FrDownloadRoute
@@ -262,11 +283,14 @@ export interface FileRoutesByTo {
   '/fr/features': typeof FrFeaturesRoute
   '/fr/install': typeof FrInstallRoute
   '/fr/pricing': typeof FrPricingRoute
-  '/fr/ranking': typeof FrRankingRoute
+  '/fr/ranking': typeof FrRankingRouteWithChildren
+  '/ranking/$username': typeof RankingUsernameRoute
   '/de': typeof DeIndexRoute
   '/fr': typeof FrIndexRoute
   '/api/public/download': typeof ApiPublicDownloadRoute
   '/api/public/visit': typeof ApiPublicVisitRoute
+  '/de/ranking/$username': typeof DeRankingUsernameRoute
+  '/fr/ranking/$username': typeof FrRankingUsernameRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -280,7 +304,7 @@ export interface FileRoutesById {
   '/features': typeof FeaturesRoute
   '/install': typeof InstallRoute
   '/pricing': typeof PricingRoute
-  '/ranking': typeof RankingRoute
+  '/ranking': typeof RankingRouteWithChildren
   '/_authenticated/admin': typeof AuthenticatedAdminRoute
   '/de/checkout': typeof DeCheckoutRoute
   '/de/documentation': typeof DeDocumentationRoute
@@ -289,7 +313,7 @@ export interface FileRoutesById {
   '/de/features': typeof DeFeaturesRoute
   '/de/install': typeof DeInstallRoute
   '/de/pricing': typeof DePricingRoute
-  '/de/ranking': typeof DeRankingRoute
+  '/de/ranking': typeof DeRankingRouteWithChildren
   '/fr/checkout': typeof FrCheckoutRoute
   '/fr/documentation': typeof FrDocumentationRoute
   '/fr/download': typeof FrDownloadRoute
@@ -297,11 +321,14 @@ export interface FileRoutesById {
   '/fr/features': typeof FrFeaturesRoute
   '/fr/install': typeof FrInstallRoute
   '/fr/pricing': typeof FrPricingRoute
-  '/fr/ranking': typeof FrRankingRoute
+  '/fr/ranking': typeof FrRankingRouteWithChildren
+  '/ranking/$username': typeof RankingUsernameRoute
   '/de/': typeof DeIndexRoute
   '/fr/': typeof FrIndexRoute
   '/api/public/download': typeof ApiPublicDownloadRoute
   '/api/public/visit': typeof ApiPublicVisitRoute
+  '/de/ranking/$username': typeof DeRankingUsernameRoute
+  '/fr/ranking/$username': typeof FrRankingUsernameRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -333,10 +360,13 @@ export interface FileRouteTypes {
     | '/fr/install'
     | '/fr/pricing'
     | '/fr/ranking'
+    | '/ranking/$username'
     | '/de/'
     | '/fr/'
     | '/api/public/download'
     | '/api/public/visit'
+    | '/de/ranking/$username'
+    | '/fr/ranking/$username'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -366,10 +396,13 @@ export interface FileRouteTypes {
     | '/fr/install'
     | '/fr/pricing'
     | '/fr/ranking'
+    | '/ranking/$username'
     | '/de'
     | '/fr'
     | '/api/public/download'
     | '/api/public/visit'
+    | '/de/ranking/$username'
+    | '/fr/ranking/$username'
   id:
     | '__root__'
     | '/'
@@ -400,10 +433,13 @@ export interface FileRouteTypes {
     | '/fr/install'
     | '/fr/pricing'
     | '/fr/ranking'
+    | '/ranking/$username'
     | '/de/'
     | '/fr/'
     | '/api/public/download'
     | '/api/public/visit'
+    | '/de/ranking/$username'
+    | '/fr/ranking/$username'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -417,7 +453,7 @@ export interface RootRouteChildren {
   FeaturesRoute: typeof FeaturesRoute
   InstallRoute: typeof InstallRoute
   PricingRoute: typeof PricingRoute
-  RankingRoute: typeof RankingRoute
+  RankingRoute: typeof RankingRouteWithChildren
   DeCheckoutRoute: typeof DeCheckoutRoute
   DeDocumentationRoute: typeof DeDocumentationRoute
   DeDownloadRoute: typeof DeDownloadRoute
@@ -425,7 +461,7 @@ export interface RootRouteChildren {
   DeFeaturesRoute: typeof DeFeaturesRoute
   DeInstallRoute: typeof DeInstallRoute
   DePricingRoute: typeof DePricingRoute
-  DeRankingRoute: typeof DeRankingRoute
+  DeRankingRoute: typeof DeRankingRouteWithChildren
   FrCheckoutRoute: typeof FrCheckoutRoute
   FrDocumentationRoute: typeof FrDocumentationRoute
   FrDownloadRoute: typeof FrDownloadRoute
@@ -433,7 +469,7 @@ export interface RootRouteChildren {
   FrFeaturesRoute: typeof FrFeaturesRoute
   FrInstallRoute: typeof FrInstallRoute
   FrPricingRoute: typeof FrPricingRoute
-  FrRankingRoute: typeof FrRankingRoute
+  FrRankingRoute: typeof FrRankingRouteWithChildren
   DeIndexRoute: typeof DeIndexRoute
   FrIndexRoute: typeof FrIndexRoute
   ApiPublicDownloadRoute: typeof ApiPublicDownloadRoute
@@ -652,6 +688,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof FrRankingRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/ranking/$username': {
+      id: '/ranking/$username'
+      path: '/$username'
+      fullPath: '/ranking/$username'
+      preLoaderRoute: typeof RankingUsernameRouteImport
+      parentRoute: typeof RankingRoute
+    }
     '/api/public/download': {
       id: '/api/public/download'
       path: '/api/public/download'
@@ -665,6 +708,20 @@ declare module '@tanstack/react-router' {
       fullPath: '/api/public/visit'
       preLoaderRoute: typeof ApiPublicVisitRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/de/ranking/$username': {
+      id: '/de/ranking/$username'
+      path: '/$username'
+      fullPath: '/de/ranking/$username'
+      preLoaderRoute: typeof DeRankingUsernameRouteImport
+      parentRoute: typeof DeRankingRoute
+    }
+    '/fr/ranking/$username': {
+      id: '/fr/ranking/$username'
+      path: '/$username'
+      fullPath: '/fr/ranking/$username'
+      preLoaderRoute: typeof FrRankingUsernameRouteImport
+      parentRoute: typeof FrRankingRoute
     }
   }
 }
@@ -680,6 +737,41 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
 const AuthenticatedRouteRouteWithChildren =
   AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
 
+interface RankingRouteChildren {
+  RankingUsernameRoute: typeof RankingUsernameRoute
+}
+
+const RankingRouteChildren: RankingRouteChildren = {
+  RankingUsernameRoute: RankingUsernameRoute,
+}
+
+const RankingRouteWithChildren =
+  RankingRoute._addFileChildren(RankingRouteChildren)
+
+interface DeRankingRouteChildren {
+  DeRankingUsernameRoute: typeof DeRankingUsernameRoute
+}
+
+const DeRankingRouteChildren: DeRankingRouteChildren = {
+  DeRankingUsernameRoute: DeRankingUsernameRoute,
+}
+
+const DeRankingRouteWithChildren = DeRankingRoute._addFileChildren(
+  DeRankingRouteChildren,
+)
+
+interface FrRankingRouteChildren {
+  FrRankingUsernameRoute: typeof FrRankingUsernameRoute
+}
+
+const FrRankingRouteChildren: FrRankingRouteChildren = {
+  FrRankingUsernameRoute: FrRankingUsernameRoute,
+}
+
+const FrRankingRouteWithChildren = FrRankingRoute._addFileChildren(
+  FrRankingRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
@@ -691,7 +783,7 @@ const rootRouteChildren: RootRouteChildren = {
   FeaturesRoute: FeaturesRoute,
   InstallRoute: InstallRoute,
   PricingRoute: PricingRoute,
-  RankingRoute: RankingRoute,
+  RankingRoute: RankingRouteWithChildren,
   DeCheckoutRoute: DeCheckoutRoute,
   DeDocumentationRoute: DeDocumentationRoute,
   DeDownloadRoute: DeDownloadRoute,
@@ -699,7 +791,7 @@ const rootRouteChildren: RootRouteChildren = {
   DeFeaturesRoute: DeFeaturesRoute,
   DeInstallRoute: DeInstallRoute,
   DePricingRoute: DePricingRoute,
-  DeRankingRoute: DeRankingRoute,
+  DeRankingRoute: DeRankingRouteWithChildren,
   FrCheckoutRoute: FrCheckoutRoute,
   FrDocumentationRoute: FrDocumentationRoute,
   FrDownloadRoute: FrDownloadRoute,
@@ -707,7 +799,7 @@ const rootRouteChildren: RootRouteChildren = {
   FrFeaturesRoute: FrFeaturesRoute,
   FrInstallRoute: FrInstallRoute,
   FrPricingRoute: FrPricingRoute,
-  FrRankingRoute: FrRankingRoute,
+  FrRankingRoute: FrRankingRouteWithChildren,
   DeIndexRoute: DeIndexRoute,
   FrIndexRoute: FrIndexRoute,
   ApiPublicDownloadRoute: ApiPublicDownloadRoute,

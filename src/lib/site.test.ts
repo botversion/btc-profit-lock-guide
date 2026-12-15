@@ -14,7 +14,8 @@ describe("Package prices", () => {
 });
 
 describe("username lookup", () => {
-  it("opens rankBase followed by the username", () => {
+  it("opens the public ranking profile on the configured site", () => {
+    expect(buildRankUrl("satoshi")).toBe("https://btcweeklychallenge.space/ranking/satoshi");
     expect(buildRankUrl("satoshi", "https://rank.example.com/u/")).toBe(
       "https://rank.example.com/u/satoshi",
     );

@@ -7,10 +7,15 @@ export const DOWNLOAD_PATH = "/api/public/download";
 export const DOWNLOAD_FILENAME = "BTCBot.mq5";
 export const DOCUMENTATION_URL = "https://drive.google.com/file/d/1g_fgZAz4q_AznOYU5xGmehzJQQMsy78r/view";
 export const DOCUMENTATION_PREVIEW_URL = "https://drive.google.com/file/d/1g_fgZAz4q_AznOYU5xGmehzJQQMsy78r/preview";
-/** Ranking server base address (mock until the real server exists). A username lookup opens RANK_BASE + username. */
-export const RANK_BASE = "https://rank.btcbot.com/u/";
+/** The EA posts summaries to /ranking; public profiles live at RANK_BASE + username. */
+export const RANK_ORIGIN = "https://btcweeklychallenge.space";
+export const RANK_BASE = `${RANK_ORIGIN}/ranking/`;
 /** Address users allow in MT5 WebRequest settings so the Rank button can submit. */
-export const RANK_ALLOW_URL = new URL(RANK_BASE).origin;
+export const RANK_ALLOW_URL = RANK_ORIGIN;
+
+export function localizedRankBase(locale: "en" | "fr" | "de"): string {
+  return locale === "en" ? RANK_BASE : `${RANK_ORIGIN}/${locale}/ranking/`;
+}
 
 /** The bot's indicator rates every setup on this scale. */
 export const SIGNAL_MIN = 3;
@@ -75,14 +80,3 @@ export function sortTraders(rows: readonly Trader[], key: SortKey, dir: SortDir)
   });
 }
 
-/** Sample leaderboard rows shown until the page reads from the ranking server. */
-export const SAMPLE_TRADERS: Trader[] = [
-  { username: "satoshi_scan", profitPct: 38.4, winRate: 64.2, trades: 412, maxDrawdown: 6.1 },
-  { username: "orange_pill", profitPct: 31.9, winRate: 61.5, trades: 377, maxDrawdown: 7.4 },
-  { username: "halving_hawk", profitPct: 27.2, winRate: 58.9, trades: 501, maxDrawdown: 8.8 },
-  { username: "m5_sniper", profitPct: 22.6, winRate: 66.7, trades: 219, maxDrawdown: 4.3 },
-  { username: "blockwatcher", profitPct: 18.1, winRate: 55.3, trades: 644, maxDrawdown: 9.6 },
-  { username: "coldwallet", profitPct: 14.7, winRate: 59.8, trades: 298, maxDrawdown: 5.2 },
-  { username: "dca_dave", profitPct: 11.3, winRate: 52.4, trades: 188, maxDrawdown: 7.9 },
-  { username: "lightning_lou", profitPct: 8.9, winRate: 57.1, trades: 156, maxDrawdown: 3.8 },
-];

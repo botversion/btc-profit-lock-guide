@@ -18,6 +18,7 @@ export type Database = {
         Row: {
           email: string
         }
+        ComputedFields: never
         Insert: {
           email: string
         }
@@ -38,6 +39,7 @@ export type Database = {
           uploaded_by: string | null
           version_label: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           file_name: string
@@ -74,6 +76,7 @@ export type Database = {
           user_agent: string
           visitor_id: string
         }
+        ComputedFields: never
         Insert: {
           country?: string
           created_at?: string
@@ -109,6 +112,7 @@ export type Database = {
           user_agent: string
           visitor_id: string
         }
+        ComputedFields: never
         Insert: {
           country?: string
           created_at?: string
@@ -137,6 +141,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
@@ -146,6 +151,43 @@ export type Database = {
           id?: string
           role?: Database["public"]["Enums"]["app_role"]
           user_id?: string
+        }
+        Relationships: []
+      }
+      weekly_rankings: {
+        Row: {
+          id: string
+          max_drawdown: number
+          normalized_username: string
+          profit_pct: number
+          submitted_at: string
+          trades: number
+          username: string
+          week_start: string
+          win_rate: number
+        }
+        ComputedFields: never
+        Insert: {
+          id?: string
+          max_drawdown: number
+          normalized_username: string
+          profit_pct: number
+          submitted_at?: string
+          trades: number
+          username: string
+          week_start: string
+          win_rate: number
+        }
+        Update: {
+          id?: string
+          max_drawdown?: number
+          normalized_username?: string
+          profit_pct?: number
+          submitted_at?: string
+          trades?: number
+          username?: string
+          week_start?: string
+          win_rate?: number
         }
         Relationships: []
       }
@@ -163,9 +205,9 @@ export type Database = {
           visitors: number
         }[]
       }
-      admin_overview: { Args: never; Returns: Json }
+      admin_overview: { Args: Record<PropertyKey, never>; Returns: Json }
       admin_top_pages: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           path: string
           views: number

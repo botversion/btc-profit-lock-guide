@@ -36,3 +36,4 @@ use the editor.
 - The hero dashboard is a client-side simulation (`src/lib/live-feed.ts`, pure and tested) seeded from a public BTC-USD quote; it starts ticking only after mount to avoid hydration mismatches.
 - Public French and German pages use explicit `/fr` and `/de` routes with shared section components; locale-aware links preserve the section and translations render during SSR so navigation and indexed content use the same language.
 - Embed the shared manual using its Google Drive preview URL, with an original-document link; no connector credentials are needed for a public document viewer.
+- Weekly rankings use public reads and a server-verified EA submission key; never accept unauthenticated stat writes, and keep public leaderboard data separate from account or activation data.

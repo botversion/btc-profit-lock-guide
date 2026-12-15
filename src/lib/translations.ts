@@ -793,6 +793,58 @@ const translations: Record<string, readonly [string, string]> = {
   "BTCBot documentation preview": [
     "Aperçu de la documentation BTCBot",
     "Vorschau der BTCBot-Dokumentation"
+  ],
+  "Live · click a column to sort": [
+    "En direct · trier par colonne",
+    "Live · nach Spalte sortieren"
+  ],
+  "Week of": [
+    "Semaine du",
+    "Woche ab"
+  ],
+  "No ranked traders yet": [
+    "Aucun trader classé pour le moment",
+    "Noch keine Trader in der Rangliste"
+  ],
+  "The first verified EA submission will appear here.": [
+    "La première transmission vérifiée de l'EA apparaîtra ici.",
+    "Die erste bestätigte EA-Übermittlung erscheint hier."
+  ],
+  "Current weekly rank": [
+    "Rang hebdomadaire actuel",
+    "Aktueller Wochenrang"
+  ],
+  "Back to leaderboard": [
+    "Retour au classement",
+    "Zurück zur Rangliste"
+  ],
+  "Updated": [
+    "Mis à jour",
+    "Aktualisiert"
+  ],
+  "Stats are submitted by the trader's EA. Past results do not guarantee future performance.": [
+    "Les statistiques sont transmises par l'EA du trader. Les résultats passés ne garantissent pas les performances futures.",
+    "Die Statistiken werden vom EA des Traders übermittelt. Frühere Ergebnisse garantieren keine künftige Leistung."
+  ],
+  "The leaderboard could not be loaded": [
+    "Impossible de charger le classement",
+    "Die Rangliste konnte nicht geladen werden"
+  ],
+  "Please try again in a moment.": [
+    "Veuillez réessayer dans un instant.",
+    "Bitte versuchen Sie es gleich erneut."
+  ],
+  "Try again": [
+    "Réessayer",
+    "Erneut versuchen"
+  ],
+  "Trader not found this week": [
+    "Trader introuvable cette semaine",
+    "Trader diese Woche nicht gefunden"
+  ],
+  "Check the username or ask the trader to press Rank on their EA.": [
+    "Vérifiez le pseudonyme ou demandez au trader d'appuyer sur Rank dans son EA.",
+    "Prüfen Sie den Benutzernamen oder bitten Sie den Trader, in seinem EA auf Rank zu drücken."
   ]
 };
 

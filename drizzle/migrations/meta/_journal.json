@@ -15,6 +15,13 @@
       "when": 1795529275734,
       "tag": "0001_admin_allowlist_owner",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797342514589,
+      "tag": "0002_create_weekly_rankings",
+      "breakpoints": true
     }
   ]
 }
