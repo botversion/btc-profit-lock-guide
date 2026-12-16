@@ -8,14 +8,17 @@ export const rankUsernameSchema = z
   .max(32)
   .regex(/^[A-Za-z0-9][A-Za-z0-9_.-]{0,31}$/, "Use letters, numbers, dots, dashes or underscores");
 
-const numeric = z.union([z.number(), z.string().trim().regex(/^-?\d+(?:\.\d+)?$/)]).pipe(z.coerce.number().finite());
+const numeric = (schema: z.ZodNumber) =>
+  z.union([z.number(), z.string().trim().regex(/^-?\d+(?:\.\d+)?$/)])
+    .transform((value) => Number(value))
+    .pipe(schema);
 
 const submissionSchema = z.object({
   username: rankUsernameSchema,
-  profitPct: numeric.min(-1_000_000).max(1_000_000),
-  winRate: numeric.min(0).max(100),
-  trades: numeric.int().min(0).max(1_000_000),
-  maxDrawdown: numeric.min(0).max(100),
+  profitPct: numeric(z.number().finite().min(-1_000_000).max(1_000_000)),
+  winRate: numeric(z.number().finite().min(0).max(100)),
+  trades: numeric(z.number().finite().int().min(0).max(1_000_000)),
+  maxDrawdown: numeric(z.number().finite().min(0).max(100)),
 });
 
 export type RankSubmission = z.infer<typeof submissionSchema>;

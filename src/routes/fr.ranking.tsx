@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Outlet, useChildMatches } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { NextPage, PageBody, PageHeader } from "@/components/landing/PageHeader";
 import { Ranking } from "@/components/landing/Ranking";
@@ -15,7 +15,9 @@ export const Route = createFileRoute("/fr/ranking")({
 });
 
 function RankingPage() {
+  const childMatches = useChildMatches();
   const { data } = useSuspenseQuery(weeklyRankingsQueryOptions());
+  if (childMatches.length > 0) return <Outlet />;
   return (
     <>
       <PageHeader index="04" eyebrow="Weekly ranking" title="Compete every week." lead="Press Rank on your chart to post your stats. The leaderboard resets every week." />
