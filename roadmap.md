@@ -15,3 +15,4 @@
 - [x] Replace packages with $1000 monthly / $5000 yearly, pricing first, no public download buttons
 - [x] Connect EA Rank submissions to the live weekly leaderboard and public username pages; rank key configured and verified
 - [ ] Update the EA's Rank request to send `RANK_SUBMISSION_SECRET` as `x-rank-key` (requires the current EA source)
+- [ ] Diagnose and fix the EA's reported server error on rank submission
