@@ -1,4 +1,4 @@
-import { ArrowRight, Check, KeyRound } from "lucide-react";
+import { ArrowRight, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { BOT_NAME, PRICING_PLANS } from "@/lib/site";
 import { cn } from "@/lib/utils";
@@ -27,10 +27,7 @@ export function Pricing() {
           </article>
         ))}
       </div>
-      <p className="mt-8 flex items-center gap-3 rounded-lg border border-primary/40 bg-primary/5 p-4 text-sm">
-        <KeyRound className="h-5 w-5 shrink-0 text-primary" />
-        {t("An activation key is issued after your payment is confirmed.")}
-      </p>
+
       <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-3 border-t border-border pt-6 text-sm text-muted-foreground">
         <span className="font-mono text-xs uppercase text-foreground">{t("All plans")}</span>
         {["MetaTrader 5", "Signal scoring", "Profit locking", "Trade log"].map((feature) => (

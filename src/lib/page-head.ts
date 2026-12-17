@@ -4,7 +4,7 @@ import { localizedPath, type Locale, type PublicPath, LOCALES } from "./locales"
 const metadata: Record<Locale, Record<PublicPath, readonly [string, string]>> = {
   en: {
     "/pricing": ["Bot Pricing & Packages", "BTCBot Weekly Challenge packages: $59 for one month, $79 for six months, and $119 for one year. Prices in USD."],
-    "/checkout": ["Checkout Preview", "Choose a BTCBot package, enter your details and review region-ranked payment options. Demo only; no payment is taken."],
+    "/checkout": ["Checkout Preview", "Choose your BTCBot package and Bitcoin, USDT or USDC. Details follow confirmed payment. Preview only; no payment is taken."],
     "/": ["BTCUSD Trading Bot for MetaTrader 5", "BTCUSD Expert Advisor with 3–8 signal scores, profit locking, loss limits and a weekly leaderboard."],
     "/features": ["Features", "Stops on every trade, signal scores from 3 to 8, profit locking, loss limits and a trade log."],
     "/download": ["Download the BTCUSD Bot for MT5", "Download the BTCBot .mq5 file and check the MetaTrader 5 requirements."],
@@ -15,7 +15,7 @@ const metadata: Record<Locale, Record<PublicPath, readonly [string, string]>> = 
   },
   fr: {
     "/pricing": ["Tarifs et formules du bot", "Formules BTCBot Weekly Challenge : 59 $ pour un mois, 79 $ pour six mois et 119 $ pour un an. Prix en USD."],
-    "/checkout": ["Aperçu du paiement", "Choisissez une formule BTCBot, saisissez vos coordonnées et consultez les moyens de paiement classés par région. Démo sans paiement."],
+    "/checkout": ["Aperçu du paiement", "Choisissez votre formule BTCBot et Bitcoin, USDT ou USDC. Coordonnées après confirmation du paiement. Aperçu sans paiement."],
     "/": ["Bot de trading BTCUSD pour MetaTrader 5", "Expert Advisor BTCUSD avec scores de 3 à 8, protection des gains, limites de perte et classement hebdomadaire."],
     "/features": ["Fonctionnalités", "Un stop sur chaque transaction, scores de 3 à 8, protection des gains, limites de perte et journal."],
     "/download": ["Télécharger le bot BTCUSD pour MT5", "Téléchargez le fichier BTCBot .mq5 et consultez les prérequis MetaTrader 5."],
@@ -26,7 +26,7 @@ const metadata: Record<Locale, Record<PublicPath, readonly [string, string]>> = 
   },
   de: {
     "/pricing": ["Bot-Preise und Pakete", "BTCBot Weekly Challenge: 59 $ für einen Monat, 79 $ für sechs Monate und 119 $ für ein Jahr. Preise in USD."],
-    "/checkout": ["Kassen-Vorschau", "Wählen Sie ein BTCBot-Paket, geben Sie Ihre Daten ein und prüfen Sie regional sortierte Zahlungsoptionen. Demo ohne Zahlung."],
+    "/checkout": ["Kassen-Vorschau", "Wählen Sie ein BTCBot-Paket und Bitcoin, USDT oder USDC. Persönliche Daten nach bestätigter Zahlung. Vorschau ohne Zahlung."],
     "/": ["BTCUSD Trading-Bot für MetaTrader 5", "BTCUSD Expert Advisor mit Signalbewertungen von 3 bis 8, Gewinnsicherung, Verlustgrenzen und Wochenrangliste."],
     "/features": ["Funktionen", "Stops bei jedem Trade, Signalbewertungen von 3 bis 8, Gewinnsicherung, Verlustgrenzen und Handelsprotokoll."],
     "/download": ["BTCUSD-Bot für MT5 herunterladen", "BTCBot .mq5 herunterladen und die MetaTrader-5-Voraussetzungen prüfen."],

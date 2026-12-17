@@ -15,7 +15,7 @@ function CheckoutPage() {
   const { plan } = Route.useSearch();
   return (
     <>
-      <PageHeader index="08" eyebrow="Secure checkout" title="Choose your BTCBot access" lead="A complete purchase-flow preview with regional payment preferences. No payment is taken yet." />
+      <PageHeader index="08" eyebrow="Secure checkout" title="Choose your BTCBot access" lead="Choose your package and cryptocurrency, then review your order. Personal details come after confirmed payment. Preview only." />
       <PageBody><Checkout initialPlan={plan ?? "yearly"} /></PageBody>
     </>
   );

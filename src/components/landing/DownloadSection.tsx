@@ -1,5 +1,5 @@
 import { LocaleLink as Link, useTranslation } from "./LocaleLink";
-import { ArrowRight, FileCode2, KeyRound } from "lucide-react";
+import { ArrowRight, FileCode2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { DOWNLOAD_FILENAME } from "@/lib/site";
 
@@ -27,10 +27,7 @@ export function DownloadSection() {
           </div>
         </div>
         <div className="p-6">
-          <p className="flex items-start gap-3 text-sm leading-relaxed">
-            <KeyRound className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
-            {t("An activation key is issued after your payment is confirmed.")}
-          </p>
+
           <Button asChild variant="hero" size="xl" className="mt-6 w-full">
             <Link to="/pricing">{t("View pricing")}<ArrowRight /></Link>
           </Button>

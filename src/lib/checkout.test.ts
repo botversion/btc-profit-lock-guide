@@ -1,36 +1,33 @@
 import { describe, expect, it } from "vitest";
-import { buildOrderRequestUrl, rankedPaymentMethods } from "./checkout";
+import { buildOrderRequestUrl, COUNTRIES, CRYPTO_CURRENCIES, rankedPaymentMethods } from "./checkout";
 import { getPricingPlan } from "./site";
 
-describe("regional payment ranking", () => {
-  it("ranks mobile payments first for Singapore", () => {
-    expect(rankedPaymentMethods("SG").map((method) => method.id)).toEqual(["mobile", "card", "bank", "crypto"]);
+describe("checkout payment availability", () => {
+  it.each([...COUNTRIES.map((country) => country.code), "UNKNOWN"])("allows only crypto for %s", (country) => {
+    const methods = rankedPaymentMethods(country);
+    expect(methods.filter((method) => method.available).map((method) => method.id)).toEqual(["crypto"]);
+    expect(methods.filter((method) => !method.available).map((method) => method.id)).toEqual(["card", "bank", "mobile"]);
+    expect(methods.filter((method) => !method.available).every((method) => method.description === "Not available in your region")).toBe(true);
   });
 
-  it("ranks bank transfer first for the Netherlands", () => {
-    expect(rankedPaymentMethods("NL").map((method) => method.id)).toEqual(["bank", "card", "mobile", "crypto"]);
-  });
-
-  it("ranks cards first for the United States", () => {
-    expect(rankedPaymentMethods("US").map((method) => method.id)).toEqual(["card", "mobile", "bank", "crypto"]);
-  });
-
-  it("always shows all four payment categories", () => {
-    expect(rankedPaymentMethods("UNKNOWN")).toHaveLength(4);
+  it("accepts exactly Bitcoin, USDT and USDC", () => {
+    expect(CRYPTO_CURRENCIES.map((coin) => coin.id)).toEqual(["BTC", "USDT", "USDC"]);
   });
 });
 
 describe("order request", () => {
-  it("keeps the selected package total and duration", () => {
-    const url = buildOrderRequestUrl({
-      plan: getPricingPlan("yearly"),
-      name: "Test Buyer",
-      email: "buyer@example.com",
-      country: "Singapore",
-      method: "Mobile payments",
-    });
-    expect(decodeURIComponent(url)).toContain("Package total: $5000 USD");
-    expect(decodeURIComponent(url)).toContain("Duration: 12 months");
-    expect(decodeURIComponent(url)).toContain("No online payment has been made.");
+  it("keeps the selected package total, duration and cryptocurrency", () => {
+    const url = decodeURIComponent(buildOrderRequestUrl({ plan: getPricingPlan("yearly"), country: "Singapore", method: "Cryptocurrency — USDC" }));
+    expect(url).toContain("Package total: $5000 USD");
+    expect(url).toContain("Duration: 12 months");
+    expect(url).toContain("Preferred payment method: Cryptocurrency — USDC");
+    expect(url).toContain("No online payment has been made.");
+  });
+
+  it("does not request name or email before payment", () => {
+    const url = decodeURIComponent(buildOrderRequestUrl({ plan: getPricingPlan("monthly"), country: "Singapore", method: "Cryptocurrency — Bitcoin (BTC)" }));
+    expect(url).not.toContain("Name:");
+    expect(url).not.toContain("Email:");
+    expect(url).toContain("Package total: $1000 USD");
   });
 });

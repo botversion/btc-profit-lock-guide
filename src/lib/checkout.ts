@@ -6,6 +6,7 @@ export type PaymentMethod = {
   id: PaymentMethodId;
   name: string;
   description: string;
+  available: boolean;
 };
 
 export const COUNTRIES = [
@@ -31,41 +32,26 @@ const METHOD_NAMES: Record<PaymentMethodId, string> = {
   crypto: "Cryptocurrency",
 };
 
-const REGIONAL_RANKS: Record<string, readonly PaymentMethodId[]> = {
-  SG: ["mobile", "card", "bank", "crypto"],
-  MY: ["mobile", "bank", "card", "crypto"],
-  ID: ["mobile", "bank", "card", "crypto"],
-  IN: ["mobile", "bank", "card", "crypto"],
-  DE: ["card", "bank", "mobile", "crypto"],
-  FR: ["card", "bank", "mobile", "crypto"],
-  NL: ["bank", "card", "mobile", "crypto"],
-  BE: ["bank", "card", "mobile", "crypto"],
-};
+export const CRYPTO_CURRENCIES = [
+  { id: "BTC", name: "Bitcoin (BTC)" },
+  { id: "USDT", name: "USDT" },
+  { id: "USDC", name: "USDC" },
+] as const;
 
-const DEFAULT_RANK: readonly PaymentMethodId[] = ["card", "mobile", "bank", "crypto"];
+export type CryptoCurrency = (typeof CRYPTO_CURRENCIES)[number]["id"];
 
-/** A checkout-preview preference order, not a promise of gateway availability. */
-export function rankedPaymentMethods(countryCode: string): PaymentMethod[] {
-  const country = COUNTRIES.find((candidate) => candidate.code === countryCode) ?? COUNTRIES[COUNTRIES.length - 1];
-  const rank = REGIONAL_RANKS[countryCode] ?? DEFAULT_RANK;
-  return rank.map((id) => ({
+/** Only crypto can be selected; live processing awaits the payment gateway. */
+export function rankedPaymentMethods(_countryCode: string): PaymentMethod[] {
+  return (["crypto", "card", "bank", "mobile"] as const).map((id) => ({
     id,
     name: METHOD_NAMES[id],
-    description:
-      id === "mobile"
-        ? country?.mobile ?? "Apple Pay, Google Pay or a supported wallet"
-        : id === "bank"
-          ? country?.bank ?? "International bank transfer"
-          : id === "card"
-            ? "Visa, Mastercard and supported card networks"
-            : "BTC, USDT or USDC through a supported provider",
+    available: id === "crypto",
+    description: id === "crypto" ? "We accept Bitcoin (BTC), USDT and USDC." : "Not available in your region",
   }));
 }
 
 export function buildOrderRequestUrl(input: {
   plan: PricingPlan;
-  name: string;
-  email: string;
   country: string;
   method: string;
 }): string {
@@ -76,8 +62,6 @@ export function buildOrderRequestUrl(input: {
     `Package: ${input.plan.name}`,
     `Duration: ${input.plan.period}`,
     `Package total: $${input.plan.price} USD`,
-    `Name: ${input.name.trim()}`,
-    `Email: ${input.email.trim()}`,
     `Country: ${input.country}`,
     `Preferred payment method: ${input.method}`,
     "",
